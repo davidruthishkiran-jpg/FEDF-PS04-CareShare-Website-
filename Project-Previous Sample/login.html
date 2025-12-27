@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8e8e8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-image: url('https://images.interestingengineering.com/2022/12/09/image/jpeg/fUF5qSL3XO7ak9hmJdHVD69NR2ci9qSihRhCJja5.jpg');
+        }
+
+        .box {
+            width: 350px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 12px rgba(0,0,0,0.1);
+        }
+
+        h2 { text-align: center; margin-bottom: 15px; }
+
+        input, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+        }
+
+        button:hover { background: #005fcc; }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Login</h2>
+
+        <input type="text" id="username" placeholder="Enter Username" required>
+        <input type="password" id="password" placeholder="Enter Password" required>
+
+        <select id="role">
+            <option value="">-- Select Role --</option>
+            <option value="admin.html">Admin</option>
+            <option value="logicoordinate.html">Logistics Coordinator</option>
+        </select>
+
+        <button onclick="loginUser()">Login</button>
+        <button class="donor-btn" onclick="window.location.href='Donors.html'">
+            Continue as Donor (No Password)
+        </button>
+    </div>
+
+    <script>
+        function loginUser() {
+            let role = document.getElementById("role").value;
+
+            if (role === "") {
+                alert("Please select your role!");
+                return;
+            }
+
+            window.location.href = role; // Redirect to selected page
+        }
+    </script>
+
+</body>
+</html>
